@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi reloj · Horáculo</title>
+<meta name="description" content="Registra tu jornada, pide vacaciones o permisos y revisa tu historial.">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" type="image/png" href="img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="colaborador.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="side">
+    <span class="side-brand"><span class="iso"></span>Horáculo</span>
+    <span class="side-rol"><i></i>Rol 4 · Colaborador</span>
+    <nav class="nav" aria-label="Secciones">
+      <button type="button" data-goto="reloj" aria-current="page">Mi reloj</button>
+      <button type="button" data-goto="solicitudes">Mis solicitudes <span class="badge" id="navBadge">1</span></button>
+      <button type="button" data-goto="historial">Mi historial</button>
+    </nav>
+    <div class="side-foot">
+      <p class="demo">Mockup de demostración · datos de ejemplo. Nada se guarda al recargar.</p>
+      <div class="user">
+        <span class="av" id="userAv">AR</span>
+        <span class="quien"><b id="userNombre">Ana Ruiz</b>Colaborador</span>
+        <button type="button" class="salir" id="btnSalir">Salir</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<section class="view" id="view-reloj">
+  <div class="head">
+    <div>
+      <h1>Su reloj y sus solicitudes, nada más.</h1>
+      <p>Registra tu jornada y pide lo que necesites. No ves datos de nadie más.</p>
+    </div>
+    <span class="meta" id="fechaHoy">—</span>
+  </div>
+
+  <div class="grid-reloj">
+    <div class="tarjeta reloj">
+      <div class="reloj-top">
+        <span class="saludo" id="saludoReloj">¡Qué gusto verte!</span>
+        <span class="chip" id="estadoChip" data-estado="fuera" role="status"><i></i>Fuera de jornada</span>
+      </div>
+
+      <p class="hora num"><b id="horaHM">--:--</b><span id="horaS">--</span></p>
+      <p class="zona">Monterrey · GMT-6 · hora de la organización</p>
+
+      <div class="seg" role="group" aria-label="Modalidad de la jornada">
+        <button type="button" data-modo="oficina" aria-pressed="true">En oficina</button>
+        <button type="button" data-modo="remoto" aria-pressed="false">Remoto</button>
+      </div>
+
+      <div class="contador" id="contador" hidden>
+        <span>Hoy llevas trabajado</span><b class="num" id="trabajado">0:00:00</b>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="btn btn-entrada" id="btnPrincipal">Registrar entrada</button>
+        <button type="button" class="btn btn-ghost" id="btnPausa" hidden>Tomar pausa</button>
+      </div>
+
+      <p class="nota" id="notaReloj">Hora verificada por el servidor · tu horario: 9:00–18:00</p>
+    </div>
+
+    <div class="lateral">
+      <div class="solicitar">
+        <button type="button" data-modal="vacaciones">
+          <span>Pedir vacaciones<small id="saldoLinea">Te quedan 8 días</small></span><em>Solicitar</em>
+        </button>
+        <button type="button" data-modal="permiso">
+          <span>Pedir permiso<small>Por horas o por día</small></span><em>Solicitar</em>
+        </button>
+        <button type="button" data-modal="incidencia">
+          <span>Reportar incidencia<small>Olvido, falla, retardo</small></span><em>Reportar</em>
+        </button>
+      </div>
+
+      <div class="tarjeta mini">
+        <h3>Mis solicitudes</h3>
+        <div id="miniSolicitudes"></div>
+        <p style="margin:12px 0 0"><button type="button" class="link" data-goto="solicitudes">Ver todas</button></p>
+      </div>
+
+      <div class="tarjeta semana">
+        <div class="fila"><span>Esta semana</span><span class="num" id="semanaTexto">0 h de 40</span></div>
+        <div class="barra"><i id="semanaBarra"></i></div>
+      </div>
+
+      <div class="tarjeta timeline">
+        <h3>Hoy</h3>
+        <div id="timeline"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-solicitudes" hidden>
+  <div class="head">
+    <div>
+      <h1>Mis solicitudes</h1>
+      <p>Cada una dice quién la tiene y si ya se autorizó.</p>
+    </div>
+    <span class="meta">Horáculo · Colaborador</span>
+  </div>
+
+  <div class="saldos">
+    <div class="tarjeta saldo"><b class="num" id="saldoTotal">8</b><span>Días de vacaciones del año</span></div>
+    <div class="tarjeta saldo"><b class="num" id="saldoTramite">4</b><span>En trámite por autorizar</span></div>
+    <div class="tarjeta saldo"><b class="num" id="saldoLibre">4</b><span>Disponibles para pedir hoy</span></div>
+  </div>
+
+  <div class="filtros" role="group" aria-label="Filtrar solicitudes">
+    <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-filtro="pendiente" aria-pressed="false">Pendientes</button>
+    <button type="button" data-filtro="resueltas" aria-pressed="false">Resueltas</button>
+  </div>
+
+  <div class="lista" id="listaSolicitudes"></div>
+
+  <div class="solicitar" style="max-width:420px">
+    <button type="button" data-modal="vacaciones"><span>Pedir vacaciones</span><em>Solicitar</em></button>
+    <button type="button" data-modal="permiso"><span>Pedir permiso</span><em>Solicitar</em></button>
+    <button type="button" data-modal="incidencia"><span>Reportar incidencia</span><em>Reportar</em></button>
+  </div>
+</section>
+
+<section class="view" id="view-historial" hidden>
+  <div class="head">
+    <div>
+      <h1>Mi historial</h1>
+      <p>Tus últimas jornadas, tal como las registró el servidor.</p>
+    </div>
+    <span class="meta">Sólo tus registros</span>
+  </div>
+
+  <div class="resumen">
+    <div class="tarjeta saldo"><b class="num" id="hTotal">0 h</b><span>Trabajadas esta semana</span></div>
+    <div class="tarjeta saldo"><b class="num" id="hPromedio">0:00</b><span>Promedio por jornada</span></div>
+    <div class="tarjeta saldo"><b class="num" id="hRemoto">0</b><span>Jornadas en remoto (10 días)</span></div>
+  </div>
+
+  <div class="tabla-caja">
+    <div class="scroll-x">
+      <table>
+        <thead><tr><th>Día</th><th>Modalidad</th><th>Entrada</th><th>Salida</th><th>Pausas</th><th>Total</th></tr></thead>
+        <tbody id="tbodyHistorial"></tbody>
+      </table>
+    </div>
+  </div>
+  <p style="margin:0;font-size:12.5px;color:var(--gris)">¿Falta un registro o está mal? <button type="button" class="link" data-modal="incidencia">Reporta una incidencia</button> y tu supervisor la revisa.</p>
+</section>
+
+  </main>
+</div>
+
+<div class="backdrop" id="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-top">
+      <div><h2 id="modalTitulo">—</h2><p id="modalSub">—</p></div>
+      <button type="button" class="cerrar" id="btnCerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="formModal" novalidate>
+      <div id="modalCampos"></div>
+      <p id="modalError" role="alert" hidden></p>
+      <div class="modal-pie">
+        <button type="button" class="btn btn-ghost" id="btnCancelar" style="width:auto;padding:13px 22px">Cancelar</button>
+        <button type="button" class="btn btn-entrada" id="btnEnviar">Enviar solicitud</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastTexto"></span></div>
+
+<script src="colaborador.js"></script>
+</body>
+</html>
