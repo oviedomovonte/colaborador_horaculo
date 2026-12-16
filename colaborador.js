@@ -93,9 +93,9 @@ const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : ''
   };
 
   function pintarReloj(){
-    const cfg = ESTADOS[state.estado], chip = $('#estadoChip');
-    chip.dataset.estado = state.estado;
-    chip.innerHTML = '<i></i>'+cfg.texto + (state.estado==='trabajando'||state.estado==='pausa' ? ' · '+(state.modo==='oficina'?'En oficina':'Remoto') : '');
+    const cfg = ESTADOS[state.estado];
+    $('#tarjetaReloj').dataset.estado = state.estado;
+    $('#estadoChip').textContent = cfg.texto + (state.estado==='trabajando'||state.estado==='pausa' ? ' · '+(state.modo==='oficina'?'En oficina':'Remoto') : '');
 
     const principal = $('#btnPrincipal');
     principal.textContent = cfg.principal;
@@ -209,7 +209,9 @@ const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : ''
     $('#saldoTotal').textContent   = state.diasVacaciones;
     $('#saldoTramite').textContent = enTramite;
     $('#saldoLibre').textContent   = state.diasVacaciones - enTramite;
-    $('#saldoLinea').textContent   = 'Te quedan '+(state.diasVacaciones-enTramite)+' días';
+    const quedan = 'Te quedan '+(state.diasVacaciones-enTramite)+' días';
+    $('#saldoLinea').textContent = quedan;
+    $('#saldoMenu').textContent  = quedan;
 
     const mini = state.solicitudes.slice(0,2);
     $('#miniSolicitudes').innerHTML = mini.length
@@ -295,9 +297,13 @@ const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : ''
         '<div class="campo"><label for="f_a">A</label><input type="time" id="f_a" name="a" value="12:00"></div></div>'+
         '<div class="campo"><label for="f_motivo">Motivo</label><textarea id="f_motivo" name="motivo" placeholder="Ej. Cita médica, trámite escolar."></textarea></div>',
       init(){
-        $$('input[name="tipo"]').forEach(r => r.addEventListener('change', () => {
+        const radios = $$('input[name="tipo"]');
+        const sincronizar = () => {
+          radios.forEach(r => r.closest('label').classList.toggle('on', r.checked));
           $('#f_horas').hidden = $('input[name="tipo"]:checked').value==='dia';
-        }));
+        };
+        radios.forEach(r => r.addEventListener('change', sincronizar));
+        sincronizar();
       },
       validar(d){
         if(!d.fecha) return 'Elige la fecha del permiso.';
@@ -315,7 +321,7 @@ const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : ''
       }
     },
     incidencia: {
-      titulo:'Reportar incidencia', sub:'Un olvido, una falla del sistema o un retardo. Tu supervisor lo revisa.', enviar:'Enviar reporte',
+      titulo:'Reportar incidencia', sub:'', enviar:'Enviar reporte',
       campos:()=>'<div class="campo"><label for="f_tipo">¿Qué pasó?</label><select id="f_tipo" name="tipo">'+
         '<option value="Olvidé registrar entrada">Olvidé registrar entrada</option>'+
         '<option value="Olvidé registrar salida">Olvidé registrar salida</option>'+
@@ -349,6 +355,7 @@ const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : ''
     formActivo = clave; ultimoFoco = document.activeElement;
     $('#modalTitulo').textContent = cfg.titulo;
     $('#modalSub').textContent = cfg.sub;
+    $('#modalSub').hidden = !cfg.sub;
     $('#btnEnviar').textContent = cfg.enviar;
     $('#modalCampos').innerHTML = cfg.campos();
     $('#modalError').hidden = true;
@@ -359,11 +366,31 @@ const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : ''
   }
   function cerrarModal(){
     backdrop.hidden = true; formActivo = null;
-    if(ultimoFoco && document.contains(ultimoFoco)) try{ ultimoFoco.focus(); }catch(_){}
+    const destino = (ultimoFoco && document.contains(ultimoFoco) && ultimoFoco.offsetParent !== null) ? ultimoFoco : $('#btnNueva');
+    if(destino) try{ destino.focus(); }catch(_){}
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-modal]');
-    if(b) abrirModal(b.dataset.modal);
+    if(b){ abrirMenu(false); abrirModal(b.dataset.modal); }
+  });
+
+  /* ---------- Menú "Nueva solicitud" ---------- */
+  const btnNueva = $('#btnNueva'), menuNueva = $('#menuNueva');
+  function abrirMenu(abierto){
+    menuNueva.hidden = !abierto;
+    btnNueva.setAttribute('aria-expanded', String(abierto));
+    if(abierto){ const primero = menuNueva.querySelector('button'); if(primero) try{ primero.focus(); }catch(_){} }
+  }
+  btnNueva.addEventListener('click', e => { e.stopPropagation(); abrirMenu(menuNueva.hidden); });
+  document.addEventListener('click', e => { if(!menuNueva.hidden && !e.target.closest('.nueva')) abrirMenu(false); });
+  document.addEventListener('keydown', e => {
+    if(e.key==='Escape' && !menuNueva.hidden){ abrirMenu(false); btnNueva.focus(); return; }
+    if(!menuNueva.hidden && (e.key==='ArrowDown' || e.key==='ArrowUp')){
+      const items = Array.from(menuNueva.querySelectorAll('button'));
+      const i = items.indexOf(document.activeElement);
+      e.preventDefault();
+      items[(i + (e.key==='ArrowDown'?1:items.length-1) + items.length) % items.length].focus();
+    }
   });
   $('#btnCerrar').addEventListener('click', cerrarModal);
   $('#btnCancelar').addEventListener('click', cerrarModal);
@@ -404,7 +431,6 @@ const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : ''
     state.usuario = persona;
     proximoId = 4;
     $('#userNombre').textContent = persona.completo;
-    $('#userAv').textContent = persona.iniciales;
     $('#saludoReloj').textContent = '¡Qué gusto verte, '+persona.nombre+'!';
     $('#fechaHoy').textContent = capital(DIAS[HOY.getDay()])+' '+HOY.getDate()+' de '+MESES_LARGOS[HOY.getMonth()]+', '+HOY.getFullYear();
     $$('.filtros button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.filtro==='todas')));
@@ -412,9 +438,9 @@ const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1).toLowerCase() : ''
     pintarReloj(); pintarSolicitudes(); pintarSemana(); pintarHistorial(); tick();
     if(!reloj) reloj = setInterval(tick, 1000);
   }
-  $('#btnSalir').addEventListener('click', () => { location.href = 'acceso.html'; });
+  $('#btnSalir').addEventListener('click', () => { location.href = 'index.html'; });
 
-  // La sesión es simulada: el nombre sale del correo que se escribió en acceso.html
+  // La sesión es simulada: el nombre sale del correo que se escribió en index.html
   function personaDesdeURL(){
     const correo = new URLSearchParams(location.search).get('u') || 'ana.ruiz@empresa.mx';
     const partes = (correo.split('@')[0] || '').split(/[._\-+]/).filter(Boolean).map(capital);
