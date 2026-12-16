@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing · Horáculo</title>
+<meta name="description" content="Vista del rol Billing en Horáculo.">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" type="image/png" href="../assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="billing.css">
+</head>
+<body class="en-app">
+<div id="screen-app">
+<div class="app">
+  <aside class="side">
+    <span class="side-brand"><span class="iso"></span>Horáculo</span>
+    <span class="side-rol" id="side-rol">—</span>
+    <nav class="nav" aria-label="Secciones"></nav>
+    <div class="side-foot">
+      <div class="user">
+        <button type="button" class="av" id="btnRol" aria-haspopup="menu" aria-expanded="false" aria-controls="menuRoles">
+          <span class="vo">Cambiar de vista</span>
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="12.6" r="5.8"/><ellipse cx="16" cy="33" rx="13" ry="12"/></svg>
+        </button>
+        <span class="quien"><b id="userNombre">—</b><span id="userRol">—</span></span>
+      </div>
+      <div class="menu menu-roles" id="menuRoles" role="menu" aria-labelledby="btnRol" hidden></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="rol" data-rol="billing">
+<section class="view" id="bil-view-plan">
+  <div class="head">
+    <div>
+      <h1>Plan y pagos</h1>
+      <p>Grupo Altamira S.A. de C.V.</p>
+    </div>
+    <span class="meta" id="bil-fecha">—</span>
+  </div>
+
+  <div class="bil-grid">
+    <div class="tarjeta plan">
+      <div class="plan-top">
+        <span class="plan-nombre">Plan Equipo · mensual</span>
+        <span class="plan-estado">Activo</span>
+      </div>
+      <p class="plan-precio"><b class="num">$2,160</b><span>MXN / mes</span></p>
+      <div class="plan-lugares">
+        <span class="fila"><span>Personas activas</span><b class="num" id="bil-lugares">24 de 30</b></span>
+        <span class="barra oscura"><i id="bil-barraLugares"></i></span>
+      </div>
+      <p class="plan-pie">Se factura el día 1 de cada mes · puedes cancelar cuando quieras</p>
+    </div>
+
+    <div class="tarjeta cargo">
+      <span class="rotulo">Próximo cargo</span>
+      <b class="cifra">1 de enero</b>
+      <span class="metodo"><span class="tarjeta-marca" aria-hidden="true">VISA</span>terminación 4821</span>
+      <button type="button" class="btn-chico" data-modal="metodo">Cambiar método</button>
+    </div>
+  </div>
+
+  <div class="tarjeta mini">
+    <div class="card-top">
+      <h2>Últimas facturas</h2>
+      <button type="button" class="link" data-goto="bil-facturas">Ver todas</button>
+    </div>
+    <div id="bil-miniFacturas"></div>
+  </div>
+
+  <p class="nota-pie">Las horas y los datos de las personas los gestiona <b>Administración</b>. Desde aquí sólo se paga el servicio y se decide quién lo administra.</p>
+</section>
+
+<section class="view" id="bil-view-facturas" hidden>
+  <div class="head">
+    <div><h1>Facturas</h1></div>
+    <span class="meta">Grupo Altamira S.A. de C.V.</span>
+  </div>
+
+  <div class="tiles">
+    <div class="tarjeta tile"><span class="rotulo">Facturado este año</span><b class="cifra num">$12,960</b><span class="pie">6 facturas timbradas</span></div>
+    <div class="tarjeta tile"><span class="rotulo">Saldo pendiente</span><b class="cifra num">$0</b><span class="pie sube">Todo al corriente</span></div>
+    <div class="tarjeta tile"><span class="rotulo">RFC de facturación</span><b class="cifra" style="font-size:22px">GAL840312H41</b><span class="pie">Uso: G03 · Gastos en general</span></div>
+  </div>
+
+  <div class="tabla-caja">
+    <div class="scroll-x">
+      <table>
+        <thead><tr><th>Factura</th><th>Periodo</th><th>Monto</th><th>Estado</th><th>Descarga</th></tr></thead>
+        <tbody id="bil-tbodyFacturas"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="nota-pie">Cada factura se timbra el día del cargo y queda disponible en PDF y XML. Si necesitas cambiar los datos fiscales, escríbenos a <b>hola@horaculo.mx</b>.</p>
+</section>
+
+<section class="view" id="bil-view-admins" hidden>
+  <div class="head">
+    <div>
+      <h1>Administradores</h1>
+      <p>Quiénes pueden configurar la aplicación.</p>
+    </div>
+    <button type="button" class="btn-chico btn-si" data-modal="delegar">Delegar a alguien</button>
+  </div>
+
+  <div class="tarjeta">
+    <div class="card-top">
+      <div>
+        <h2>Administradores de la app</h2>
+        <p id="bil-conteoAdmins">—</p>
+      </div>
+    </div>
+    <div class="filas" id="bil-listaAdmins"></div>
+  </div>
+
+  <p class="nota-pie">Un administrador configura personas, horarios y políticas, y ve el panorama de toda la empresa. <b>No ve el plan ni las facturas</b>: eso se queda en esta cuenta.</p>
+</section>
+</div>
+
+</main>
+</div>
+</div>
+
+<div class="backdrop" id="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-top">
+      <div><h2 id="modalTitulo">—</h2><p id="modalSub">—</p></div>
+      <button type="button" class="cerrar" id="btnCerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="formModal" novalidate>
+      <div id="modalCampos"></div>
+      <p id="modalError" role="alert" hidden></p>
+      <div class="modal-pie">
+        <button type="button" class="btn btn-ghost" id="btnCancelar" style="width:auto;padding:13px 22px">Cancelar</button>
+        <button type="button" class="btn btn-entrada" id="btnEnviar">Enviar solicitud</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastTexto"></span></div>
+<script>window.ROL_UNICO = "billing";</script>
+<script src="../assets/core.js"></script>
+<script src="billing.js"></script>
+<script>App.iniciar("billing");</script>
+</body>
+</html>

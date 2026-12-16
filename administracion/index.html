@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administración · Horáculo</title>
+<meta name="description" content="Vista del rol Administración en Horáculo.">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" type="image/png" href="../assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="administracion.css">
+</head>
+<body class="en-app">
+<div id="screen-app">
+<div class="app">
+  <aside class="side">
+    <span class="side-brand"><span class="iso"></span>Horáculo</span>
+    <span class="side-rol" id="side-rol">—</span>
+    <nav class="nav" aria-label="Secciones"></nav>
+    <div class="side-foot">
+      <div class="user">
+        <button type="button" class="av" id="btnRol" aria-haspopup="menu" aria-expanded="false" aria-controls="menuRoles">
+          <span class="vo">Cambiar de vista</span>
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="12.6" r="5.8"/><ellipse cx="16" cy="33" rx="13" ry="12"/></svg>
+        </button>
+        <span class="quien"><b id="userNombre">—</b><span id="userRol">—</span></span>
+      </div>
+      <div class="menu menu-roles" id="menuRoles" role="menu" aria-labelledby="btnRol" hidden></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="rol" data-rol="administracion">
+<section class="view" id="adm-view-panorama">
+  <div class="head">
+    <div>
+      <h1>Panorama</h1>
+      <p id="adm-sub">—</p>
+    </div>
+    <div class="rango" role="group" aria-label="Rango de tiempo">
+      <button type="button" data-adm-rango="dia" aria-pressed="false">Día</button>
+      <button type="button" data-adm-rango="semana" aria-pressed="true">Semana</button>
+      <button type="button" data-adm-rango="mes" aria-pressed="false">Mes</button>
+    </div>
+  </div>
+
+  <div class="tiles" id="adm-tiles"></div>
+
+  <div class="adm-grid">
+    <div class="tarjeta">
+      <div class="card-top">
+        <h2>Asistencia por día</h2>
+        <span class="leyenda">
+          <span><i style="background:var(--violeta)"></i>A tiempo</span>
+          <span><i style="background:var(--lavanda)"></i>Retardo</span>
+        </span>
+      </div>
+      <div class="gcols" id="adm-barras"></div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="card-top"><h2>Hoy, ¿dónde están?</h2></div>
+      <div class="dona-caja">
+        <div class="dona">
+          <svg viewBox="0 0 42 42" width="112" height="112" aria-hidden="true">
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="var(--linea)" stroke-width="5"></circle>
+            <circle id="adm-arcoOficina" cx="21" cy="21" r="15.9" fill="none" stroke="var(--violeta)" stroke-width="5" stroke-linecap="butt"></circle>
+            <circle id="adm-arcoRemoto" cx="21" cy="21" r="15.9" fill="none" stroke="var(--lavanda)" stroke-width="5" stroke-linecap="butt"></circle>
+          </svg>
+          <b class="num" id="adm-donaCentro">0</b>
+        </div>
+        <div class="dona-lista" id="adm-donaLista"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabla-caja">
+    <div class="scroll-x">
+      <table>
+        <thead><tr><th>Equipo</th><th>Supervisión</th><th>Personas</th><th>Asistencia</th><th>Pendientes</th></tr></thead>
+        <tbody id="adm-tbodyEquipos"></tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<section class="view" id="adm-view-personas" hidden>
+  <div class="head">
+    <div>
+      <h1>Personas</h1>
+      <p id="adm-conteoPersonas">—</p>
+    </div>
+    <button type="button" class="btn-chico btn-si" data-modal="persona">Agregar persona</button>
+  </div>
+
+  <div class="barra-acciones">
+    <div class="filtros" role="group" aria-label="Filtrar por equipo" id="adm-filtrosEquipo"></div>
+    <label class="buscador"><span class="vo">Buscar persona</span>
+      <input type="search" id="adm-buscar" placeholder="Buscar por nombre…" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="tabla-caja">
+    <div class="scroll-x">
+      <table>
+        <thead><tr><th>Persona</th><th>Equipo</th><th>Horario</th><th>Modalidad</th><th>Estado</th></tr></thead>
+        <tbody id="adm-tbodyPersonas"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="adm-view-equipos" hidden>
+  <div class="head">
+    <div>
+      <h1>Equipos y supervisores</h1>
+      <p>Quién responde por cada equipo.</p>
+    </div>
+    <button type="button" class="btn-chico btn-si" data-modal="equipo">Crear equipo</button>
+  </div>
+
+  <div class="adm-cards" id="adm-listaEquipos"></div>
+
+</section>
+
+<section class="view" id="adm-view-politicas" hidden>
+  <div class="head">
+    <div>
+      <h1>Horarios y políticas</h1>
+      <p>Las reglas con las que se mide todo lo demás.</p>
+    </div>
+  </div>
+
+  <div class="adm-grid">
+    <div class="tarjeta">
+      <div class="card-top">
+        <div><h2>Horarios</h2><p>Se aplican por equipo.</p></div>
+        <button type="button" class="btn-chico" data-modal="horario">Nuevo horario</button>
+      </div>
+      <div class="filas" id="adm-listaHorarios"></div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="card-top"><div><h2>Políticas</h2><p>Vacaciones, tolerancia y cierre.</p></div></div>
+      <div class="filas pares" id="adm-listaPoliticas"></div>
+    </div>
+  </div>
+
+  <p class="nota-pie">Los días de vacaciones siguen la <b>Ley Federal del Trabajo</b>: 12 días el primer año y dos más por cada año siguiente hasta el quinto.</p>
+</section>
+
+<section class="view" id="adm-view-solicitudes" hidden>
+  <div class="head">
+    <div>
+      <h1>Solicitudes</h1>
+      <p id="adm-solSub">—</p>
+    </div>
+    <span class="meta">Sólo casos escalados</span>
+  </div>
+
+  <div class="auth" id="adm-listaSol"></div>
+
+</section>
+
+<section class="view" id="adm-view-reportes" hidden>
+  <div class="head">
+    <div>
+      <h1>Reportes</h1>
+      <p>Toda la empresa, por equipo.</p>
+    </div>
+    <div class="auth-botones">
+      <button type="button" class="btn-chico" data-exportar="csv">Exportar CSV</button>
+      <button type="button" class="btn-chico" data-exportar="xlsx">Exportar Excel</button>
+    </div>
+  </div>
+
+  <div class="tiles" id="adm-tilesRep"></div>
+
+  <div class="tabla-caja">
+    <div class="scroll-x">
+      <table>
+        <thead><tr><th>Equipo</th><th>Personas</th><th>Jornadas</th><th>Horas</th><th>Retardos</th><th>Ausencias</th></tr></thead>
+        <tbody id="adm-tbodyRep"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="adm-view-cierre" hidden>
+  <div class="head">
+    <div>
+      <h1>Cierre de quincena</h1>
+      <p>1 al 15 de diciembre · 24 personas</p>
+    </div>
+    <span class="meta" id="adm-cierreEstado">—</span>
+  </div>
+
+  <div class="tarjeta">
+    <div class="card-top">
+      <div><h2>Antes de cerrar</h2><p>Todo esto debe quedar resuelto. El cierre no se puede deshacer.</p></div>
+    </div>
+    <div class="filas" id="adm-listaCierre"></div>
+  </div>
+
+  <div class="tarjeta cierre-accion">
+    <div>
+      <h2>Cerrar y exportar para nómina</h2>
+      <p id="adm-cierrePie">—</p>
+    </div>
+    <button type="button" class="btn btn-entrada" id="adm-btnCerrar" style="width:auto;padding:15px 26px">Cerrar quincena</button>
+  </div>
+</section>
+</div>
+
+</main>
+</div>
+</div>
+
+<div class="backdrop" id="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-top">
+      <div><h2 id="modalTitulo">—</h2><p id="modalSub">—</p></div>
+      <button type="button" class="cerrar" id="btnCerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="formModal" novalidate>
+      <div id="modalCampos"></div>
+      <p id="modalError" role="alert" hidden></p>
+      <div class="modal-pie">
+        <button type="button" class="btn btn-ghost" id="btnCancelar" style="width:auto;padding:13px 22px">Cancelar</button>
+        <button type="button" class="btn btn-entrada" id="btnEnviar">Enviar solicitud</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastTexto"></span></div>
+<script>window.ROL_UNICO = "administracion";</script>
+<script src="../assets/core.js"></script>
+<script src="administracion.js"></script>
+<script>App.iniciar("administracion");</script>
+</body>
+</html>

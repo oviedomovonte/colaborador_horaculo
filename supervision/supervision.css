@@ -1,0 +1,4 @@
+/* Horáculo · Supervisión */
+/* ---------- Rol 3 · Supervisión de equipos ---------- */
+.sup-reloj-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:1040px){.sup-reloj-grid{grid-template-columns:1fr}}

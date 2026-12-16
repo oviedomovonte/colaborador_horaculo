@@ -1,0 +1,25 @@
+/* Horáculo · Billing */
+/* ---------- Rol 1 · Administración de billing ---------- */
+.bil-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.plan{display:flex;flex-direction:column;gap:16px;padding:24px;background:var(--obsidiana);color:var(--gris-claro);box-shadow:var(--sombra-alta)}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.plan-nombre{font-size:14px;font-weight:700;color:var(--lavanda)}
+.plan-estado{padding:5px 12px;border-radius:11px;background:rgba(46,138,91,.22);color:#7BD9A6;font-size:12px;font-weight:700}
+.plan-precio{margin:0;display:flex;align-items:baseline;gap:9px}
+.plan-precio b{font-size:44px;line-height:1;letter-spacing:-.045em;color:var(--blanco)}
+.plan-precio span{font-size:14px;font-weight:600}
+.plan-lugares{display:flex;flex-direction:column;gap:9px}
+.plan-lugares .fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;font-weight:600}
+.plan-lugares .fila b{color:var(--blanco)}
+.barra.oscura{height:7px;border-radius:4px;background:rgba(241,241,241,.14);overflow:hidden}
+.barra.oscura i{display:block;height:100%;width:0;border-radius:4px;background:var(--lavanda);transition:width 600ms var(--ease)}
+.plan-pie{margin:0;font-size:12px;line-height:1.5;color:var(--gris-claro)}
+
+.cargo{display:flex;flex-direction:column;gap:7px;padding:24px;align-items:flex-start}
+.cargo .rotulo{font-size:12.5px;font-weight:600;color:var(--gris)}
+.cargo .cifra{font-size:26px;letter-spacing:-.04em;font-weight:700}
+.cargo .metodo{display:flex;align-items:center;gap:9px;margin-top:2px;font-size:13px;color:var(--gris)}
+.tarjeta-marca{padding:3px 8px;border-radius:5px;background:var(--obsidiana);color:var(--blanco);font-size:10px;font-weight:700;letter-spacing:.08em}
+.cargo .btn-chico{margin-top:auto;padding-top:11px;padding-bottom:11px}
+
+@media (max-width:900px){.bil-grid{grid-template-columns:1fr}}

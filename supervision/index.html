@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervisión · Horáculo</title>
+<meta name="description" content="Vista del rol Supervisión en Horáculo.">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" type="image/png" href="../assets/img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="supervision.css">
+</head>
+<body class="en-app">
+<div id="screen-app">
+<div class="app">
+  <aside class="side">
+    <span class="side-brand"><span class="iso"></span>Horáculo</span>
+    <span class="side-rol" id="side-rol">—</span>
+    <nav class="nav" aria-label="Secciones"></nav>
+    <div class="side-foot">
+      <div class="user">
+        <button type="button" class="av" id="btnRol" aria-haspopup="menu" aria-expanded="false" aria-controls="menuRoles">
+          <span class="vo">Cambiar de vista</span>
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="16" cy="12.6" r="5.8"/><ellipse cx="16" cy="33" rx="13" ry="12"/></svg>
+        </button>
+        <span class="quien"><b id="userNombre">—</b><span id="userRol">—</span></span>
+      </div>
+      <div class="menu menu-roles" id="menuRoles" role="menu" aria-labelledby="btnRol" hidden></div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+<div class="rol" data-rol="supervision">
+<section class="view" id="sup-view-equipo">
+  <div class="head">
+    <div>
+      <h1>Equipo Diseño</h1>
+      <p id="sup-sub">—</p>
+    </div>
+    <div class="rango" role="group" aria-label="Rango de tiempo">
+      <button type="button" data-rango="dia" aria-pressed="true">Día</button>
+      <button type="button" data-rango="semana" aria-pressed="false">Semana</button>
+      <button type="button" data-rango="mes" aria-pressed="false">Mes</button>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tarjeta tile"><span class="rotulo">Presentes</span><b class="cifra num" id="sup-presentes">—</b><span class="pie" id="sup-presentesPie">—</span></div>
+    <div class="tarjeta tile"><span class="rotulo">Retardos hoy</span><b class="cifra num" id="sup-retardos">—</b><span class="pie" id="sup-retardosPie">—</span></div>
+    <div class="tarjeta tile"><span class="rotulo" id="sup-horasRotulo">Horas de la semana</span><b class="cifra num" id="sup-horas">—</b><span class="pie" id="sup-horasPie">—</span></div>
+  </div>
+
+  <div class="tarjeta">
+    <div class="card-top">
+      <h2 id="sup-tituloGantt">Jornada de hoy</h2>
+      <span class="leyenda">
+        <span><i style="background:var(--violeta)"></i>Oficina</span>
+        <span><i style="background:var(--lavanda)"></i>Remoto</span>
+        <span><i style="background:var(--rosa)"></i>Retardo</span>
+      </span>
+    </div>
+    <div class="gantt">
+      <div class="gantt-horas"><span></span><span class="marcas"><span>8:00</span><span>11:00</span><span>14:00</span><span>17:00</span></span></div>
+      <div id="sup-gantt"></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="view" id="sup-view-autorizaciones" hidden>
+  <div class="head">
+    <div>
+      <h1>Autorizaciones</h1>
+      <p id="sup-pendientesSub">—</p>
+    </div>
+    <span class="meta">Equipo Diseño</span>
+  </div>
+
+  <div class="auth" id="sup-listaAuth"></div>
+
+</section>
+
+<section class="view" id="sup-view-reloj" hidden>
+  <div class="head">
+    <div><h1>Mi reloj</h1></div>
+    <span class="meta" id="sup-fecha">—</span>
+  </div>
+
+  <div class="sup-reloj-grid">
+    <div class="tarjeta reloj" id="sup-tarjetaReloj" data-estado="fuera">
+      <div class="reloj-top">
+        <span class="saludo">¡Qué gusto verte, Luis!</span>
+        <span class="estado" id="sup-estadoChip" role="status">Fuera de jornada</span>
+      </div>
+      <p class="hora num"><b id="sup-horaHM">--:--</b><span id="sup-horaS">--</span></p>
+      <p class="zona">Monterrey · GMT-6 · hora de la organización</p>
+      <div class="seg" role="group" aria-label="Modalidad de la jornada">
+        <button type="button" data-sup-modo="oficina" aria-pressed="true">En oficina</button>
+        <button type="button" data-sup-modo="remoto" aria-pressed="false">Remoto</button>
+      </div>
+      <div class="contador" id="sup-contador" hidden><span>Hoy llevas trabajado</span><b class="num" id="sup-trabajado">0:00:00</b></div>
+      <div class="acciones">
+        <button type="button" class="btn btn-entrada" id="sup-btnPrincipal">Registrar entrada</button>
+        <button type="button" class="btn btn-ghost" id="sup-btnPausa" hidden>Tomar pausa</button>
+      </div>
+      <p class="nota" id="sup-nota">Hora verificada por el servidor · tu horario: 9:00–18:00</p>
+    </div>
+
+    <div class="lateral">
+      <div class="tarjeta mini">
+        <h3>Tu semana</h3>
+        <div class="fila"><span>Horas trabajadas</span><span class="num" id="sup-miSemana">—</span></div>
+        <div class="fila"><span>Jornadas completas</span><span class="num">4 de 5</span></div>
+        <div class="fila"><span>Modalidad más usada</span><span>Oficina</span></div>
+      </div>
+      <p class="nota-pie">Tu jornada se registra igual que la de cualquiera del equipo. Tus propias solicitudes las autoriza <b>Administración</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="sup-view-reportes" hidden>
+  <div class="head">
+    <div>
+      <h1>Reportes</h1>
+      <p>Lo que entregas a nómina al cierre.</p>
+    </div>
+    <div class="rango" role="group" aria-label="Periodo del reporte">
+      <button type="button" data-periodo="q1" aria-pressed="true">1 – 15 dic</button>
+      <button type="button" data-periodo="q2" aria-pressed="false">16 – 31 dic</button>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tarjeta tile"><span class="rotulo">Jornadas del periodo</span><b class="cifra num" id="sup-repJornadas">—</b><span class="pie">6 personas</span></div>
+    <div class="tarjeta tile"><span class="rotulo">Horas acumuladas</span><b class="cifra num" id="sup-repHoras">—</b><span class="pie" id="sup-repHorasPie">—</span></div>
+    <div class="tarjeta tile"><span class="rotulo">Incidencias sin resolver</span><b class="cifra num" id="sup-repPend">—</b><span class="pie" id="sup-repPendPie">—</span></div>
+  </div>
+
+  <div class="tabla-caja">
+    <div class="scroll-x">
+      <table>
+        <thead><tr><th>Persona</th><th>Jornadas</th><th>Horas</th><th>Retardos</th><th>Ausencias</th><th>Estado</th></tr></thead>
+        <tbody id="sup-tbodyRep"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <div class="card-top">
+      <div>
+        <h2>Dejar el equipo listo</h2>
+        <p>Marca el periodo como revisado para que Administración pueda cerrar la quincena.</p>
+      </div>
+      <div class="auth-botones">
+        <button type="button" class="btn-chico" data-exportar="csv">Exportar CSV</button>
+        <button type="button" class="btn-chico btn-si" id="sup-btnListo">Marcar como revisado</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+</main>
+</div>
+</div>
+
+<div class="backdrop" id="backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-top">
+      <div><h2 id="modalTitulo">—</h2><p id="modalSub">—</p></div>
+      <button type="button" class="cerrar" id="btnCerrar" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="formModal" novalidate>
+      <div id="modalCampos"></div>
+      <p id="modalError" role="alert" hidden></p>
+      <div class="modal-pie">
+        <button type="button" class="btn btn-ghost" id="btnCancelar" style="width:auto;padding:13px 22px">Cancelar</button>
+        <button type="button" class="btn btn-entrada" id="btnEnviar">Enviar solicitud</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastTexto"></span></div>
+<script>window.ROL_UNICO = "supervision";</script>
+<script src="../assets/core.js"></script>
+<script src="supervision.js"></script>
+<script>App.iniciar("supervision");</script>
+</body>
+</html>

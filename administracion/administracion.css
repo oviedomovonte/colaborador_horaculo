@@ -1,0 +1,32 @@
+/* Horáculo · Administración */
+/* ---------- Rol 2 · Administración de la aplicación ---------- */
+.adm-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.adm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.adm-equipo{display:flex;flex-direction:column;gap:14px;padding:20px}
+.adm-equipo .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.adm-equipo h2{font-size:16px;letter-spacing:-.025em}
+.adm-equipo .jefe{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--gris);margin-top:5px}
+.adm-equipo .jefe i{width:9px;height:9px;border-radius:50%;flex:none}
+.adm-equipo .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;padding-top:14px;border-top:1px solid var(--linea)}
+.adm-equipo .datos span{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--gris)}
+.adm-equipo .datos b{font-size:19px;letter-spacing:-.03em;color:var(--obsidiana)}
+
+.buscador{position:relative;display:block;min-width:220px;flex:1;max-width:320px}
+.buscador input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--borde);background:var(--blanco);font:500 13px var(--font);color:var(--obsidiana);outline:none;transition:border-color 160ms,box-shadow 160ms}
+.buscador input:focus{border-color:var(--violeta);box-shadow:0 0 0 4px rgba(108,59,219,.14)}
+.vo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.cierre-accion{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 24px}
+.cierre-accion h2{font-size:16px;letter-spacing:-.025em}
+.cierre-accion p{margin:5px 0 0;font-size:13px;color:var(--gris)}
+
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--linea);font-size:13px}
+.chk:first-child{border-top:0;padding-top:4px}
+.chk .marca{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.chk .marca.ok{background:rgba(46,138,91,.14);color:var(--verde)}
+.chk .marca.falta{background:rgba(214,64,159,.14);color:var(--rosa)}
+.chk b{font-weight:600}
+.chk small{display:block;margin-top:2px;font-size:12px;color:var(--gris);font-weight:500}
+
+@media (max-width:1040px){.adm-grid{grid-template-columns:1fr}}
+@media (max-width:620px){.adm-equipo .datos{grid-template-columns:1fr 1fr}}
