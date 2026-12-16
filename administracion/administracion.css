@@ -14,7 +14,6 @@
 .buscador{position:relative;display:block;min-width:220px;flex:1;max-width:320px}
 .buscador input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--borde);background:var(--blanco);font:500 13px var(--font);color:var(--obsidiana);outline:none;transition:border-color 160ms,box-shadow 160ms}
 .buscador input:focus{border-color:var(--violeta);box-shadow:0 0 0 4px rgba(108,59,219,.14)}
-.vo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .cierre-accion{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 24px}
 .cierre-accion h2{font-size:16px;letter-spacing:-.025em}

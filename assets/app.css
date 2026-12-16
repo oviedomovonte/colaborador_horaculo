@@ -84,6 +84,9 @@
 .menu-salir:hover{color:var(--obsidiana)}
 
 /* === comun === */
+/* Texto sólo para lectores de pantalla. Compartido: lo usan el avatar y los buscadores. */
+.vo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 /* ---------- Componentes compartidos por los cuatro roles ---------- */
 
 /* Control de rango: Día · Semana · Mes */
